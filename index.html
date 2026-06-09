@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idea Vault — AI Idea Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== Header ===================== -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">💡</div>
+      <div>
+        <h1 class="brand-title">Idea Vault</h1>
+        <p class="brand-sub">AI-powered idea manager</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="stat-pill" id="stat-total" title="Total ideas">0 ideas</div>
+      <button class="icon-btn" id="settings-btn" title="Claude API settings" aria-label="Settings">
+        <span>⚙️</span>
+      </button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle dark / light mode" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== Composer ===================== -->
+  <section class="composer">
+    <div class="composer-inner">
+      <textarea
+        id="idea-input"
+        class="idea-input"
+        rows="2"
+        placeholder="Drop a raw idea… e.g. 'A SaaS app that auto-summarizes meetings with AI'  (Ctrl+Enter to add)"></textarea>
+      <div class="composer-footer">
+        <span class="hint" id="live-hint">AI will categorize &amp; score it automatically.</span>
+        <button class="btn-primary" id="add-btn">
+          <span class="sparkle">✨</span> Analyze &amp; Add
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Toolbar ===================== -->
+  <section class="toolbar">
+    <div class="filters" id="filters">
+      <button class="chip chip--active" data-filter="all">All</button>
+      <button class="chip" data-filter="startup">🚀 Startup</button>
+      <button class="chip" data-filter="tech">⚙️ Tech</button>
+      <button class="chip" data-filter="creative">🎨 Creative</button>
+      <button class="chip" data-filter="personal">🌱 Personal</button>
+    </div>
+    <div class="toolbar-right">
+      <select id="sort-select" class="select" title="Sort ideas">
+        <option value="newest">Newest first</option>
+        <option value="feasibility">Top feasibility</option>
+        <option value="impact">Top impact</option>
+        <option value="combined">Best overall</option>
+      </select>
+      <div class="export-group">
+        <button class="btn-ghost" id="export-pdf" title="Export a formatted PDF report">📄 PDF</button>
+        <button class="btn-ghost" id="export-csv" title="Export CSV for Notion import">📊 CSV</button>
+      </div>
+      <button class="btn-ghost" id="seed-btn" title="Load example ideas">Load samples</button>
+      <button class="btn-ghost btn-danger" id="clear-btn" title="Delete all ideas">Clear all</button>
+    </div>
+  </section>
+
+  <!-- ===================== Daily Idea Challenge ===================== -->
+  <section class="daily-challenge" id="daily-challenge"><!-- injected by JS --></section>
+
+  <!-- ===================== Kanban Board ===================== -->
+  <main class="board" id="board"><!-- columns injected by JS --></main>
+
+  <!-- ===================== Empty State ===================== -->
+  <div class="empty-state" id="empty-state" hidden>
+    <div class="empty-emoji">🗂️</div>
+    <h2>No ideas yet</h2>
+    <p>Type your first idea above, or <button class="link-btn" id="seed-inline">load some samples</button>.</p>
+  </div>
+
+  <!-- ===================== Detail Modal ===================== -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-body" id="modal-body"><!-- filled by JS --></div>
+    </div>
+  </div>
+
+  <!-- ===================== Settings Modal ===================== -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="settings-close" aria-label="Close">✕</button>
+      <h2 class="settings-title">✨ Claude AI Settings</h2>
+      <p class="settings-desc">
+        Add your Anthropic API key to unlock AI analysis — a punchy name, next steps,
+        and competitor warnings for every idea. The key is stored only in this browser.
+      </p>
+
+      <label class="field-label" for="api-key-input">Anthropic API key</label>
+      <input type="password" id="api-key-input" class="text-field" placeholder="sk-ant-..." autocomplete="off" />
+
+      <label class="field-label" for="model-input">Model</label>
+      <input type="text" id="model-input" class="text-field" placeholder="claude-haiku-4-5" />
+
+      <div class="settings-row">
+        <span class="settings-status" id="settings-status"></span>
+        <div class="settings-actions">
+          <button class="btn-ghost btn-danger" id="api-key-clear">Remove key</button>
+          <button class="btn-primary" id="api-key-save">Save</button>
+        </div>
+      </div>
+      <p class="settings-note">
+        🔒 Your key never leaves your browser except in direct requests to Anthropic.
+        Get a key at <span class="mono">console.anthropic.com</span>.
+      </p>
+    </div>
+  </div>
+
+  <script src="confetti.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="claude-engine.js"></script>
+  <script src="export-engine.js"></script>
+  <script src="daily-challenge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
